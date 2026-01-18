@@ -1,4 +1,4 @@
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 """
 PROJETO: Renderização de Casa com Pillow
@@ -129,6 +129,27 @@ def desenhar_janelas(draw):
     draw.line([j2_x1 + tamanho/2, j2_y1, j2_x1 + tamanho/2, j2_y1 + tamanho], fill="black", width=1)
     draw.line([j2_x1, j2_y1 + tamanho/2, j2_x1 + tamanho, j2_y1 + tamanho/2], fill="black", width=1)
 
+def adicionar_assinatura(draw):
+    """
+    Adiciona o nome do autor no telhado.
+    Calculamos uma posição centralizada dentro do triângulo do telhado.
+    """
+    texto = "META REI MAC"
+    
+    # Tenta carregar uma fonte padrão, senão usa a básica
+    try:
+        # Tenta carregar a fonte Arial ou similar do sistema Windows
+        font = ImageFont.truetype("arial.ttf", 20)
+    except:
+        font = ImageFont.load_default()
+    
+    # Calcula posição (centro horizontal do telhado, um pouco abaixo do topo)
+    topo_x = X_INICIAL + (LARGURA_CASA // 2)
+    topo_y = Y_INICIAL - 80 # Posição estratégica no meio do telhado
+    
+    # No Pillow >= 8.0.0 usamos textanchor='mm' para centralizar no ponto
+    draw.text((topo_x, topo_y), texto, fill="white", font=font, anchor="mm")
+
 # --- EXECUÇÃO PRINCIPAL ---
 
 # 1. Criar a tela (Imagem)
@@ -141,6 +162,7 @@ desenhar_parede(draw)
 desenhar_telhado(draw)
 desenhar_porta(draw)
 desenhar_janelas(draw)
+adicionar_assinatura(draw)
 
 # 3. Salvar e Mostrar
 nome_arquivo = 'casa.png'
